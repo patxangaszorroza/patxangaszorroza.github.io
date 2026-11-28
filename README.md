@@ -8,6 +8,7 @@ Miércoles 21:00 · Polideportivo de Zorroza. La magia está servida.
 - `resultados.json` – los datos de resultados que ve todo el mundo
 - `futbito.html` – Futbito de bolsillo
 - `gildas.html` – Gildas de bolsillo (la tercera parte)
+- `acta.html` – Hoja de partido para apuntar resultado y goleadores al momento
 
 ## Cómo apuntar una jornada
 1. Abre `resultados.html` en la web y pulsa **✏️ Modo editor** (abajo del todo).
