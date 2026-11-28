@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patxangas Zorroza · Miércoles 21:00</title>
+<meta name="description" content="Miércoles 21:00, polideportivo de Zorroza. 10 figuras del futbito en la cancha y todo un espectáculo por dar: la magia está servida.">
+<meta property="og:title" content="Patxangas Zorroza">
+<meta property="og:description" content="Miércoles 21:00 · Polideportivo de Zorroza. La magia está servida.">
+<meta name="theme-color" content="#06140d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<style>
+:root{--na:#ff7b1c;--az:#2f74ff;--gold:#ffd84d;--grass:#0f5132;--ink:#06140d;--txt:#e9f3ec;--mut:#9fbfab}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--ink);color:var(--txt);overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:10;background:rgba(6,20,13,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+.logo{font-weight:900;font-style:italic;letter-spacing:.02em;text-decoration:none;font-size:17px;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--gold)}
+nav ul{display:flex;gap:4px;list-style:none}
+nav ul a{text-decoration:none;font-size:13px;font-weight:700;padding:7px 10px;border-radius:20px;color:var(--mut)}
+nav ul a:hover{background:rgba(255,255,255,.08);color:#fff}
+.logo,nav ul a{white-space:nowrap}
+@media(max-width:560px){nav ul li:nth-child(1),nav ul li:nth-child(4){display:none}.logo{font-size:15px}}
+
+/* HERO */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;
+ background:
+  radial-gradient(ellipse 60% 45% at 8% -5%,rgba(255,255,230,.35),transparent 60%),
+  radial-gradient(ellipse 60% 45% at 92% -5%,rgba(255,255,230,.35),transparent 60%),
+  linear-gradient(180deg,#07170f 0%,#0b2a1b 55%,#0f3b25 100%)}
+.pitch{position:absolute;inset:0;opacity:.17;pointer-events:none}
+.stripes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 70px,transparent 70px 140px);pointer-events:none}
+.beam{position:absolute;top:-10%;width:40%;height:120%;background:linear-gradient(180deg,rgba(255,255,220,.18),transparent 70%);filter:blur(8px);pointer-events:none}
+.beam.l{left:-6%;transform:rotate(18deg);transform-origin:top left}
+.beam.r{right:-6%;transform:rotate(-18deg);transform-origin:top right}
+.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:60px;width:100%}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--gold);background:rgba(0,0,0,.35);border:1px solid rgba(255,216,77,.35);padding:7px 12px;border-radius:30px}
+.live{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,59,.7)}70%{box-shadow:0 0 0 10px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+h1{font-size:clamp(54px,13vw,132px);line-height:.86;font-weight:900;font-style:italic;letter-spacing:-.02em;margin:18px 0 6px;text-transform:uppercase}
+h1 .a{display:block;background:linear-gradient(90deg,var(--na),var(--gold) 50%,var(--az));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+h1 .b{display:block;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9)}
+.tagline{font-size:clamp(18px,3.4vw,26px);font-weight:800;margin:14px 0 26px;color:#fff}
+.tagline span{color:var(--gold)}
+.board{display:inline-flex;align-items:stretch;background:#000;border:2px solid #222;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.board .lbl{background:#111;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:0 14px;display:flex;align-items:center;writing-mode:horizontal-tb}
+.digits{display:flex;gap:2px;padding:10px 14px}
+.dg{text-align:center;min-width:54px}
+.dg b{display:block;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:34px;color:var(--gold);text-shadow:0 0 12px rgba(255,216,77,.5);line-height:1}
+.dg i{font-style:normal;font-size:10px;color:#777;letter-spacing:.1em;text-transform:uppercase}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:16px;padding:14px 20px;border-radius:14px;letter-spacing:.02em;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(90deg,var(--na),#ff4b2b);color:#fff;box-shadow:0 5px 0 #8a2a10}
+.btn.s{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff}
+.ball{position:absolute;right:6%;bottom:12%;font-size:clamp(70px,14vw,140px);z-index:1;animation:bounce 2.4s ease-in-out infinite;filter:drop-shadow(0 20px 18px rgba(0,0,0,.5))}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(180deg)}}
+@media(max-width:640px){.ball{right:4%;bottom:4%;opacity:.85}}
+
+/* TICKER */
+.ticker{background:var(--gold);color:#111;overflow:hidden;white-space:nowrap;border-top:3px solid #111;border-bottom:3px solid #111;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:3}
+.ticker div{display:inline-block;padding:11px 0;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.04em;font-size:17px;animation:tick 40s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:70px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.sh small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:6px}
+h2{font-size:clamp(32px,6vw,52px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95}
+.more{text-decoration:none;font-weight:800;color:var(--gold);font-size:14px}
+.previa{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.previa{grid-template-columns:1fr}}
+.quote{font-size:clamp(19px,2.7vw,24px);line-height:1.5;font-weight:600;color:#fff;border-left:5px solid var(--na);padding:4px 0 4px 18px}
+.quote em{font-style:normal;color:var(--gold)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:linear-gradient(160deg,#10301f,#0a2014);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px}
+.fact b{display:block;font-size:30px;font-weight:900;font-style:italic;color:var(--gold);line-height:1}
+.fact span{font-size:13px;color:var(--mut);font-weight:600}
+.ficha{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.ficha div{display:flex;gap:12px;align-items:center;font-weight:700}
+.ficha i{font-style:normal;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+
+/* MARCADOR */
+.alt{background:linear-gradient(180deg,#081a10,#0b2417)}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:#0e2a1b;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:18px}
+.sboard{background:#000;border-radius:16px;padding:18px 14px;text-align:center;border:2px solid #1c1c1c}
+.sboard .d{font-size:12px;color:#888;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.sb{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}
+.tm{flex:1;font-weight:900;letter-spacing:.06em;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.peto{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:58px;font-weight:900;color:var(--gold);text-shadow:0 0 14px rgba(255,216,77,.45);min-width:150px}
+.win{display:inline-block;padding:5px 14px;border-radius:20px;font-weight:800;font-size:13px}
+.gl{font-size:13px;color:#aaa;margin-top:12px;line-height:1.5}
+.bal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.bal div{background:rgba(255,255,255,.04);border-radius:12px;padding:10px 4px;text-align:center;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.bal b{display:block;font-size:24px;color:#fff;font-weight:900}
+.top h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.row:first-of-type{border-top:0}
+.pos{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;background:rgba(255,255,255,.08);flex:none}
+.row.r1 .pos{background:var(--gold);color:#111}
+.row .nm{flex:1;font-weight:800}
+.row .g{font-weight:900;font-size:18px;color:var(--gold)}
+.row .g small{font-size:11px;color:var(--mut);margin-left:3px}
+
+/* JUEGOS */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.games{grid-template-columns:1fr}}
+.game{position:relative;border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-height:300px;border:1px solid rgba(255,255,255,.1);transition:transform .2s}
+.game:hover{transform:translateY(-4px)}
+.game .art{flex:1;display:flex;align-items:center;justify-content:center;font-size:84px;position:relative}
+.game.f .art{background:repeating-linear-gradient(90deg,#2a7a5d 0 34px,#2d8263 34px 68px)}
+.game.f .art:before{content:"";position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border:3px solid rgba(255,255,255,.7);border-radius:50%}
+.game.f .art:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(255,255,255,.7)}
+.game.g .art{background:radial-gradient(circle at 50% 30%,#6b3f22,#2c1a10)}
+.game .art span{position:relative;z-index:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.game .info{background:#0b1f14;padding:18px}
+.game.g .info{background:#24150d}
+.game h3{font-size:24px;font-weight:900;font-style:italic;text-transform:uppercase}
+.game p{color:var(--mut);font-size:14px;line-height:1.45;margin:6px 0 12px}
+.game .play{display:inline-block;font-weight:900;padding:9px 16px;border-radius:12px;background:var(--gold);color:#111;font-size:14px}
+
+/* PLANTILLA */
+.squad{display:flex;flex-wrap:wrap;gap:8px}
+.pl{display:flex;align-items:center;gap:8px;background:#0e2a1b;border:1px solid rgba(255,255,255,.08);border-radius:30px;padding:7px 14px 7px 7px;font-weight:800;font-size:15px}
+.pl i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:900;color:#fff}
+
+footer{padding:50px 0 60px;text-align:center;color:var(--mut);font-size:14px;line-height:1.6;background:#040d08;border-top:1px solid rgba(255,255,255,.06)}
+footer b{color:#fff}
+.rv{opacity:0;transform:translateY(24px);transition:all .6s ease}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">⚽ <span>PATXANGAS <b>ZORROZA</b></span></a>
+  <ul><li><a href="#previa">La previa</a></li><li><a href="#marcador">Marcador</a></li><li><a href="#juegos">Juegos</a></li><li><a href="#plantilla">Plantilla</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <svg class="pitch" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="3">
+      <rect x="40" y="40" width="920" height="520"/><line x1="500" y1="40" x2="500" y2="560"/>
+      <circle cx="500" cy="300" r="80"/><circle cx="500" cy="300" r="5" fill="#fff"/>
+      <path d="M40 180 A120 120 0 0 1 40 420"/><path d="M960 180 A120 120 0 0 0 960 420"/>
+      <rect x="10" y="250" width="30" height="100"/><rect x="960" y="250" width="30" height="100"/>
+    </g>
+  </svg>
+  <div class="stripes"></div><div class="beam l"></div><div class="beam r"></div>
+  <div class="wrap">
+    <div class="kick"><span class="live"></span><span id="kickTxt">Miércoles · 21:00 · Polideportivo de Zorroza</span></div>
+    <h1><span class="a">Patxangas</span><span class="b">Zorroza</span></h1>
+    <p class="tagline">10 figuras. 2 petos. <span>La magia está servida.</span></p>
+    <div class="board" id="board">
+      <div class="lbl" id="boardLbl">Saque inicial</div>
+      <div class="digits">
+        <div class="dg"><b id="cd">0</b><i>días</i></div>
+        <div class="dg"><b id="ch">00</b><i>horas</i></div>
+        <div class="dg"><b id="cm">00</b><i>min</i></div>
+        <div class="dg"><b id="cs">00</b><i>seg</i></div>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn p" href="resultados.html">📊 Resultados</a>
+      <a class="btn s" href="#juegos">🎮 Juegos</a>
+    </div>
+  </div>
+  <div class="ball">⚽</div>
+</header>
+
+<div class="ticker"><div id="tick"></div></div>
+
+<section id="previa"><div class="wrap">
+  <div class="sh rv"><div><small>La previa</small><h2>Esto no es<br>una patxanga cualquiera</h2></div></div>
+  <div class="previa">
+    <div class="rv">
+      <p class="quote">Miércoles, nueve de la noche. Polideportivo de Zorroza. Suena de fondo <em>la música del Partido del Plus</em>, se reparten los petos naranjas y azules y saltan a la cancha <em>diez figuras del futbito</em>. Hay todo un espectáculo por dar y una hora para darlo. <em>La magia está servida.</em></p>
+      <div class="ficha">
+        <div><i>📅</i>Todos los miércoles</div>
+        <div><i>⏱️</i>De 21:00 a 22:00</div>
+        <div><i>📍</i>Polideportivo de Zorroza (Bilbao)</div>
+        <div><i>🍻</i>Tercera parte: el bar de al lado</div>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div class="fact"><b>10</b><span>figuras en la cancha</span></div>
+      <div class="fact"><b>🍊 vs 💙</b><span>naranjas contra azules</span></div>
+      <div class="fact"><b>60'</b><span>de ritmo sin parar</span></div>
+      <div class="fact"><b id="fGoals">0</b><span>goles registrados</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="marcador" class="alt"><div class="wrap">
+  <div class="sh rv"><div><small>El marcador</small><h2>Última jornada</h2></div><a class="more" href="resultados.html">Todas las jornadas →</a></div>
+  <div class="grid2">
+    <div class="card rv">
+      <div class="sboard" id="last"></div>
+      <div class="bal"><div><b id="bA">0</b>💙 Azul</div><div><b id="bE">0</b>Empates</div><div><b id="bO">0</b>🍊 Naranja</div></div>
+    </div>
+    <div class="card top rv"><h3>👑 Pichichis</h3><div id="topList"></div></div>
+  </div>
+</div></section>
+
+<section id="juegos"><div class="wrap">
+  <div class="sh rv"><div><small>Juegos de bolsillo</small><h2>Juega la patxanga<br>desde el móvil</h2></div></div>
+  <div class="games">
+    <a class="game f rv" href="futbito.html">
+      <div class="art"><span>⚽</span></div>
+      <div class="info"><h3>Futbito de bolsillo</h3><p>Elige peto, haz equipos y juega 5 contra 5 en el poli con la élite. Pases, zapatazos y paradones a ritmo de miércoles.</p><span class="play">▶ Jugar</span></div>
+    </a>
+    <a class="game g rv" href="gildas.html">
+      <div class="art"><span>🫒🍺</span></div>
+      <div class="info"><h3>Gildas de bolsillo</h3><p>La tercera parte. Ponte detrás de la barra del bar de al lado y sirve cañas, refrescos y gildas antes de que se te enfaden.</p><span class="play">▶ Jugar</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section id="plantilla" class="alt"><div class="wrap">
+  <div class="sh rv"><div><small>La plantilla</small><h2>Las figuras</h2></div></div>
+  <div class="squad rv" id="squad"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>⚽ Patxangas Zorroza</b><br>Miércoles 21:00 · Polideportivo de Zorroza<br>Lo que pasa en la cancha se queda en el bar de al lado.
+</div></footer>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const FALLBACK={updated:0,players:['Iker','Sedano','Iván','Guti','Borja','Raúl','Harold','Jorge','Javi','Piti','Jandro','Jony','Álvaro','Aitor','Kike','Jeison','Luisma','Larra','Madoni','Juan','Steven','Javi (Bilbao)'],
+ matches:[{id:1,date:'2026-11-25',a:8,o:6,scorers:{'Jorge':3,'Jandro':4,'Juan':2,'Sedano':2,'Javi (Bilbao)':2,'Iván':1}}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+/* Cuenta atrás al próximo miércoles 21:00 */
+function tick(){
+  const now=new Date(),d=now.getDay(),t=new Date(now);
+  t.setDate(now.getDate()+((3-d+7)%7));t.setHours(21,0,0,0);
+  const end=new Date(t);end.setHours(22,0,0,0);
+  let live=false;
+  if(now>=t&&now<end)live=true;else if(now>=end)t.setDate(t.getDate()+7);
+  if(live){$('boardLbl').textContent='🔴 En juego';const left=end-now;set(0,0,Math.floor(left/6e4),Math.floor(left/1e3)%60);$('kickTxt').textContent='En directo desde el poli de Zorroza';return}
+  $('boardLbl').textContent='Saque inicial';
+  const ms=t-now;set(Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60);
+}
+function set(d,h,m,s){$('cd').textContent=d;$('ch').textContent=String(h).padStart(2,'0');$('cm').textContent=String(m).padStart(2,'0');$('cs').textContent=String(s).padStart(2,'0')}
+tick();setInterval(tick,1000);
+
+/* Datos */
+function render(D){
+  const M=D.matches.slice().sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id);
+  let A=0,O=0,E=0,G=0;M.forEach(m=>{G+=m.a+m.o;if(m.a>m.o)A++;else if(m.o>m.a)O++;else E++});
+  $('bA').textContent=A;$('bO').textContent=O;$('bE').textContent=E;$('fGoals').textContent=G;
+  if(M.length){const m=M[0],[y,mo,dd]=m.date.split('-').map(Number),dt=new Date(y,mo-1,dd),w=m.a>m.o?'a':m.o>m.a?'o':'e';
+    const g=Object.entries(m.scorers||{}).filter(([,v])=>v>0).sort((p,q)=>q[1]-p[1]).map(([n,v])=>esc(n)+(v>1?' ×'+v:'')).join(' · ');
+    $('last').innerHTML=`<div class="d">${DIAS[dt.getDay()]} ${dd}/${mo}/${y}</div>
+    <div class="sb"><div class="tm"><div class="peto" style="background:#2f74ff">💙</div>AZUL</div><div class="num">${m.a}-${m.o}</div><div class="tm"><div class="peto" style="background:#ff7b1c">🍊</div>NARANJA</div></div>
+    <span class="win" style="background:${w==='a'?'#2f74ff':w==='o'?'#ff7b1c':'#444'}">${w==='a'?'Ganan los azules':w==='o'?'Ganan los naranjas':'Empate'}</span>
+    ${g?`<div class="gl">⚽ ${g}</div>`:''}`;
+  }else $('last').innerHTML='<div class="d">Aún no hay jornadas</div>';
+  const tot={};M.forEach(m=>Object.entries(m.scorers||{}).forEach(([n,v])=>{tot[n]=(tot[n]||0)+v}));
+  const rows=Object.entries(tot).filter(([,v])=>v>0).sort((p,q)=>q[1]-p[1]||p[0].localeCompare(q[0],'es')).slice(0,5);
+  $('topList').innerHTML=rows.length?rows.map(([n,v])=>{const pos=1+Object.values(tot).filter(x=>x>v).length;return `<div class="row${pos===1?' r1':''}"><div class="pos">${pos}</div><div class="nm">${pos===1?'👑 ':''}${esc(n)}</div><div class="g">${v}<small>goles</small></div></div>`}).join(''):'<div class="gl">Todavía sin goles apuntados.</div>';
+  $('squad').innerHTML=D.players.map((n,i)=>`<div class="pl"><i style="background:${i%2?'#2f74ff':'#ff7b1c'}">${esc(n.trim()[0]||'?')}</i>${esc(n)}</div>`).join('');
+  const names=D.players.map(esc).join(' ⚽ ');$('tick').innerHTML=(names+' ⚽ ').repeat(2);
+}
+fetch('resultados.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>render(d&&Array.isArray(d.matches)?d:FALLBACK)).catch(()=>render(FALLBACK));
+
+/* Animación al hacer scroll */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+})();
+</script>
+</body>
+</html>

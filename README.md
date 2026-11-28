@@ -1,0 +1,18 @@
+# Patxangas Zorroza ⚽
+
+Miércoles 21:00 · Polideportivo de Zorroza. La magia está servida.
+
+## Archivos
+- `index.html` – portada
+- `resultados.html` – jornadas y goleadores
+- `resultados.json` – los datos de resultados que ve todo el mundo
+- `futbito.html` – Futbito de bolsillo
+- `gildas.html` – Gildas de bolsillo (la tercera parte)
+
+## Cómo apuntar una jornada
+1. Abre `resultados.html` en la web y pulsa **✏️ Modo editor** (abajo del todo).
+2. Añade la jornada y sus goleadores.
+3. Pulsa **⬇️ Descargar resultados.json**.
+4. Sube ese archivo al repositorio sustituyendo el anterior (GitHub → Add file → Upload files).
+
+En un par de minutos GitHub Pages actualiza la web.

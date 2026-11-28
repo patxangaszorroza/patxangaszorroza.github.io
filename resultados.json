@@ -1,0 +1,43 @@
+{
+  "updated": 1795711682413,
+  "players": [
+    "Iker",
+    "Sedano",
+    "Iván",
+    "Guti",
+    "Borja",
+    "Raúl",
+    "Harold",
+    "Jorge",
+    "Javi",
+    "Piti",
+    "Jandro",
+    "Jony",
+    "Álvaro",
+    "Aitor",
+    "Kike",
+    "Jeison",
+    "Luisma",
+    "Larra",
+    "Madoni",
+    "Juan",
+    "Steven",
+    "Javi (Bilbao)"
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "date": "2026-11-25",
+      "a": 8,
+      "o": 6,
+      "scorers": {
+        "Jorge": 3,
+        "Jandro": 4,
+        "Juan": 2,
+        "Sedano": 2,
+        "Javi (Bilbao)": 2,
+        "Iván": 1
+      }
+    }
+  ]
+}

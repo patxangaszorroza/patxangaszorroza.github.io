@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Resultados · Patxangas Zorroza</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<meta name="theme-color" content="#0b1320">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b1320;color:#e8eef7;min-height:100vh;padding-bottom:40px}
+button,input{font-family:inherit}
+button{cursor:pointer}
+header{background:radial-gradient(circle at 50% 0,#1d3150,#0b1320 75%);padding:26px 18px 18px;text-align:center}
+.kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ffd84d;font-weight:700}
+h1{font-size:34px;font-weight:900;font-style:italic;margin:6px 0 2px;background:linear-gradient(90deg,#ff7b1c,#ffd84d 50%,#2f74ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#9fb0c8;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:0 14px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#9fb0c8;margin:24px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card{background:#111d30;border:1px solid #1f3150;border-radius:16px;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:#111d30;border:1px solid #1f3150;border-radius:14px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:26px;font-weight:900}
+.stat span{font-size:11px;color:#9fb0c8;text-transform:uppercase;letter-spacing:.06em}
+.az{color:#5b93ff}.na{color:#ff8a33}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:10px;background:#1f3150}
+.bar i{display:block;height:100%}
+.last{text-align:center;margin-top:10px}
+.last .d{font-size:13px;color:#9fb0c8}
+.score{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0}
+.score .t{font-weight:900;font-size:14px;letter-spacing:.08em;width:90px}
+.score b{font-size:48px;font-weight:900;font-variant-numeric:tabular-nums}
+.win{display:inline-block;margin-top:4px;padding:4px 12px;border-radius:20px;font-weight:800;font-size:13px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;color:#fff;background:#24395a}
+.btn.pri{background:linear-gradient(90deg,#ff7b1c,#ff3d3d);box-shadow:0 4px 0 #8a1f1f}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:10px}
+.btn.ghost{background:transparent;border:1px solid #2a3c58}
+.btn.del{background:#3a1c24;color:#ff9aa8}
+#form{display:none}
+#form.on{display:block}
+label{display:block;font-size:12px;color:#9fb0c8;margin:10px 0 6px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+input[type=date],input[type=text]{width:100%;background:#0b1320;border:1px solid #2a3c58;border-radius:12px;color:#fff;padding:11px;font-size:16px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbox{border-radius:14px;padding:10px 6px;text-align:center;min-width:0}
+.gbox.a{background:rgba(47,116,255,.15);border:2px solid #2f74ff}
+.gbox.o{background:rgba(255,123,28,.15);border:2px solid #ff7b1c}
+.gbox .t{font-weight:900;font-size:13px;letter-spacing:.08em}
+.step{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.step button{width:40px;height:40px;border-radius:50%;border:0;background:#24395a;color:#fff;font-size:22px;font-weight:900}
+.step b{font-size:34px;font-weight:900;min-width:40px;font-variant-numeric:tabular-nums}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.srow{display:flex;align-items:center;justify-content:space-between;background:#0b1320;border:1px solid #1f3150;border-radius:10px;padding:4px 4px 4px 10px;font-size:14px}
+.srow.has{border-color:#ffd84d}
+.srow .c{display:flex;align-items:center;gap:4px}
+.srow button{width:28px;height:28px;border-radius:8px;border:0;background:#24395a;color:#fff;font-weight:900;font-size:16px}
+.srow b{min-width:18px;text-align:center}
+.hint{font-size:12px;color:#7f8ea6;margin-top:8px}
+.warn{color:#ffb347}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions .pri{flex:1}
+.match{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #1f3150}
+.match:first-child{border-top:0}
+.match .dt{width:62px;font-size:12px;color:#9fb0c8;line-height:1.3}
+.match .dt b{display:block;color:#e8eef7;font-size:15px}
+.match .res{flex:1}
+.match .sc{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.match .gl{font-size:12px;color:#9fb0c8;margin-top:2px}
+.match .ops{display:flex;gap:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9fb0c8;text-align:left;padding:6px 6px 8px;border-bottom:1px solid #1f3150}
+td{padding:9px 6px;border-bottom:1px solid #16243a}
+td.n,th.n{text-align:center;width:56px;font-variant-numeric:tabular-nums}
+td.pos{width:34px;color:#7f8ea6;font-weight:700}
+tr.top td{color:#ffd84d;font-weight:800}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1}
+.empty{color:#7f8ea6;font-size:14px;text-align:center;padding:8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#ffd84d;color:#111;font-weight:800;padding:10px 16px;border-radius:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translateX(-50%)}
+body:not(.edit) .edonly{display:none!important}
+.home{display:inline-block;margin-bottom:12px;color:#cfe8d6;text-decoration:none;font-weight:800;font-size:13px;background:rgba(255,255,255,.08);padding:6px 12px;border-radius:20px}
+.draft{background:#3a2a08;border:1px solid #ffd84d;border-radius:14px;padding:12px;margin-top:14px;font-size:13px;line-height:1.45;color:#ffe9a8}
+.draft .tools{margin-top:8px}
+.edbtn{background:none;border:0;color:#5f6e86;font-size:12px;text-decoration:underline;margin-top:8px}
+footer{text-align:center;font-size:12px;color:#5f6e86;margin-top:26px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="index.html">← Patxangas Zorroza</a>
+  <div class="kick">Polideportivo de Zorroza · Miércoles 21:00</div>
+  <h1>PATXANGAS</h1>
+  <div class="sub">Resultados y goleadores de la élite del futbito</div>
+</header>
+<main>
+  <div class="draft edonly" id="draft" style="display:none"><b>Modo editor.</b> <span id="draftTxt"></span><div class="tools"><button class="btn sm pri" id="pubBtn">⬇️ Descargar resultados.json</button><button class="btn sm ghost" id="discard">Descartar cambios</button></div></div>
+  <h2>Balance</h2>
+  <div class="stats">
+    <div class="stat"><b id="stJ">0</b><span>Jornadas</span></div>
+    <div class="stat"><b class="az" id="stA">0</b><span>💙 Azul</span></div>
+    <div class="stat"><b class="na" id="stO">0</b><span>🍊 Naranja</span></div>
+    <div class="stat"><b id="stE">0</b><span>Empates</span></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="card last" id="last" style="margin-top:12px"></div>
+
+  <h2>Jornadas <button class="btn sm pri edonly" id="newBtn">➕ Nueva jornada</button></h2>
+  <div class="card" id="form">
+    <label for="fDate">Fecha</label>
+    <input type="date" id="fDate">
+    <label>Resultado</label>
+    <div class="goals">
+      <div class="gbox a"><div class="t az">💙 AZUL</div><div class="step"><button data-t="a" data-d="-1">−</button><b id="gA">0</b><button data-t="a" data-d="1">+</button></div></div>
+      <div class="gbox o"><div class="t na">🍊 NARANJA</div><div class="step"><button data-t="o" data-d="-1">−</button><b id="gO">0</b><button data-t="o" data-d="1">+</button></div></div>
+    </div>
+    <label>Goleadores de la jornada (opcional)</label>
+    <div class="sgrid" id="sgrid"></div>
+    <div class="hint" id="sHint"></div>
+    <div class="actions"><button class="btn pri" id="save">Guardar jornada</button><button class="btn ghost" id="cancel">Cancelar</button></div>
+  </div>
+  <div class="card" id="list"></div>
+
+  <h2>Goleadores</h2>
+  <div class="card">
+    <table><thead><tr><th>#</th><th>Jugador</th><th class="n">Goles</th><th class="n">Jorn.</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="add edonly"><input type="text" id="newP" placeholder="Añadir jugador" maxlength="18"><button class="btn" id="addP">Añadir</button></div>
+  </div>
+
+  <h2>Compartir</h2>
+  <div class="tools">
+    <button class="btn" id="share">📋 Copiar resumen para WhatsApp</button>
+    <button class="btn edonly" id="exp">⬇️ Descargar resultados.json</button>
+    <button class="btn edonly" id="imp">⬆️ Importar datos</button>
+    <input type="file" id="impFile" accept="application/json,.json" hidden>
+  </div>
+  <div class="hint edonly">Los cambios se guardan en este navegador. Para que los vea todo el mundo, descarga <b>resultados.json</b> y súbelo al repositorio de GitHub sustituyendo el anterior.</div>
+  <footer>⚽ Patxangas Zorroza · Miércoles 21:00<br><button class="edbtn" id="edToggle">✏️ Modo editor</button></footer>
+</main>
+<div id="toast"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='patxangas_zorroza_draft',EDK='patxangas_editor';
+const PLAYERS=['Iker','Sedano','Iván','Guti','Borja','Raúl','Harold','Jorge','Javi','Piti','Jandro','Jony','Álvaro','Aitor','Kike','Jeison','Luisma','Larra','Madoni','Juan','Steven','Javi (Bilbao)'];
+const S25={'Jorge':3,'Jandro':4,'Juan':2,'Sedano':2,'Javi (Bilbao)':2,'Iván':1};
+const seed=()=>({updated:0,players:PLAYERS.slice(),matches:[{id:1,date:'2026-11-25',a:8,o:6,scorers:Object.assign({},S25)}]});
+const valid=d=>d&&Array.isArray(d.matches)&&Array.isArray(d.players);
+let D=seed(),PUB=null,usingDraft=false;
+const save=()=>{D.updated=Date.now();usingDraft=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('No se ha podido guardar en este navegador')}draftBar()};
+function draftBar(){const on=usingDraft;$('draft').style.display=on?'block':'none';$('draftTxt').textContent=on?'Tienes cambios guardados solo en este navegador. Descarga resultados.json y súbelo a GitHub para publicarlos.':''}
+let editor=false;try{editor=localStorage.getItem(EDK)==='1'}catch(e){}
+function setEditor(v){editor=v;document.body.classList.toggle('edit',v);$('edToggle').textContent=v?'Salir del modo editor':'✏️ Modo editor';try{localStorage.setItem(EDK,v?'1':'0')}catch(e){}}
+async function init(){
+  try{const r=await fetch('resultados.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(valid(j))PUB=j}}catch(e){}
+  if(!PUB)PUB=seed();
+  let dr=null;try{dr=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(valid(dr)&&dr.updated&&dr.updated>(PUB.updated||0)){D=dr;usingDraft=true}else{D=JSON.parse(JSON.stringify(PUB));usingDraft=false;try{localStorage.removeItem(KEY)}catch(e){}}
+  PLAYERS.forEach(p=>{if(!D.players.includes(p))D.players.push(p)});
+  setEditor(editor);draftBar();render();
+}
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const fmt=d=>{const [y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);return {w:DIAS[dt.getDay()],s:String(dd).padStart(2,'0')+'/'+String(m).padStart(2,'0'),y}};
+const sorted=()=>D.matches.slice().sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id);
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function render(){
+  const M=D.matches;let A=0,O=0,E=0;
+  M.forEach(m=>{if(m.a>m.o)A++;else if(m.o>m.a)O++;else E++});
+  $('stJ').textContent=M.length;$('stA').textContent=A;$('stO').textContent=O;$('stE').textContent=E;
+  const t=M.length||1;
+  $('bar').innerHTML=M.length?`<i style="width:${A/t*100}%;background:#2f74ff"></i><i style="width:${E/t*100}%;background:#6b7a90"></i><i style="width:${O/t*100}%;background:#ff7b1c"></i>`:'';
+  const s=sorted();
+  if(s.length){const m=s[0],f=fmt(m.date),w=m.a>m.o?'a':m.o>m.a?'o':'e';
+    $('last').innerHTML=`<div class="d">Última jornada · ${f.w} ${f.s}/${f.y}</div>
+    <div class="score"><span class="t az">💙 AZUL</span><b><span class="az">${m.a}</span> - <span class="na">${m.o}</span></b><span class="t na">NARANJA 🍊</span></div>
+    <span class="win" style="background:${w==='a'?'#2f74ff':w==='o'?'#ff7b1c':'#3b4a63'}">${w==='a'?'Ganan los azules 💙':w==='o'?'Ganan los naranjas 🍊':'Empate'}</span>`;
+  }else $('last').innerHTML='<div class="empty">Aún no hay jornadas</div>';
+
+  $('list').innerHTML=s.length?s.map(m=>{const f=fmt(m.date);const g=Object.entries(m.scorers||{}).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]).map(([n,v])=>esc(n)+(v>1?' ×'+v:'')).join(', ');
+    const w=m.a>m.o?'#2f74ff':m.o>m.a?'#ff7b1c':'#6b7a90';
+    return `<div class="match"><div class="dt">${f.w}<b>${f.s}</b>${f.y}</div>
+    <div class="res"><div class="sc"><span class="dot" style="background:${w}"></span><span class="az">💙 ${m.a}</span> - <span class="na">${m.o} 🍊</span></div>${g?`<div class="gl">⚽ ${g}</div>`:''}</div>
+    <div class="ops edonly"><button class="btn sm" data-ed="${m.id}">Editar</button><button class="btn sm del" data-rm="${m.id}">✕</button></div></div>`}).join(''):'<div class="empty">Sin jornadas todavía</div>';
+
+  const tot={},jor={};D.players.forEach(p=>{tot[p]=0;jor[p]=0});
+  M.forEach(m=>Object.entries(m.scorers||{}).forEach(([n,v])=>{if(v>0){tot[n]=(tot[n]||0)+v;jor[n]=(jor[n]||0)+1}}));
+  const rows=Object.keys(tot).sort((x,y)=>tot[y]-tot[x]||x.localeCompare(y,'es'));
+  const max=Math.max(0,...rows.map(r=>tot[r]));
+  $('tb').innerHTML=rows.map((n,i)=>`<tr class="${max>0&&tot[n]===max?'top':''}"><td class="pos">${tot[n]?1+rows.filter(r=>tot[r]>tot[n]).length:'–'}</td><td>${max>0&&tot[n]===max?'👑 ':''}${esc(n)}</td><td class="n">${tot[n]}</td><td class="n">${jor[n]}</td></tr>`).join('');
+}
+
+/* ---- Formulario ---- */
+let edit=null,fA=0,fO=0,fS={};
+function openForm(m){
+  edit=m?m.id:null;$('fDate').value=m?m.date:today();fA=m?m.a:0;fO=m?m.o:0;fS=m?Object.assign({},m.scorers||{}):{};
+  $('save').textContent=m?'Guardar cambios':'Guardar jornada';
+  $('form').classList.add('on');drawForm();$('form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeForm(){$('form').classList.remove('on');edit=null}
+function drawForm(){
+  $('gA').textContent=fA;$('gO').textContent=fO;
+  $('sgrid').innerHTML=D.players.map(p=>{const v=fS[p]||0;return `<div class="srow${v?' has':''}"><span>${esc(p)}</span><span class="c"><button data-p="${esc(p)}" data-d="-1">−</button><b>${v}</b><button data-p="${esc(p)}" data-d="1">+</button></span></div>`}).join('');
+  const sum=Object.values(fS).reduce((a,b)=>a+b,0),tot=fA+fO;
+  $('sHint').innerHTML=sum>tot?`<span class="warn">Hay ${sum} goles apuntados y el resultado suma ${tot}.</span>`:`Goles apuntados: ${sum} de ${tot}`;
+}
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(b.dataset.t==='a')fA=Math.max(0,fA+d);else fO=Math.max(0,fO+d);drawForm()});
+$('sgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;fS[p]=Math.max(0,(fS[p]||0)+ +b.dataset.d);if(!fS[p])delete fS[p];drawForm()});
+$('newBtn').onclick=()=>openForm(null);
+$('cancel').onclick=closeForm;
+$('save').onclick=()=>{
+  const date=$('fDate').value;if(!date){toast('Pon la fecha');return}
+  const sc={};Object.entries(fS).forEach(([k,v])=>{if(v>0)sc[k]=v});
+  if(edit!==null){const m=D.matches.find(x=>x.id===edit);Object.assign(m,{date,a:fA,o:fO,scorers:sc})}
+  else D.matches.push({id:Date.now(),date,a:fA,o:fO,scorers:sc});
+  save();closeForm();render();toast('Jornada guardada ✔');
+};
+$('list').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-ed]'),rm=e.target.closest('[data-rm]');
+  if(ed)openForm(D.matches.find(m=>m.id===+ed.dataset.ed));
+  if(rm){const m=D.matches.find(x=>x.id===+rm.dataset.rm),f=fmt(m.date);if(confirm(`¿Borrar la jornada del ${f.s}/${f.y} (${m.a}-${m.o})?`)){D.matches=D.matches.filter(x=>x!==m);save();render()}}
+});
+
+/* ---- Jugadores ---- */
+$('addP').onclick=()=>{const v=$('newP').value.trim().replace(/\s+/g,' ');if(v.length<2)return;if(D.players.some(p=>p.toLowerCase()===v.toLowerCase())){toast('Ya está en la lista');return}D.players.push(v);save();$('newP').value='';render();if($('form').classList.contains('on'))drawForm();toast(v+' añadido')};
+$('newP').addEventListener('keydown',e=>{if(e.key==='Enter')$('addP').click()});
+
+/* ---- Copia y resumen ---- */
+$('share').onclick=()=>{
+  const s=sorted();if(!s.length)return;const m=s[0],f=fmt(m.date);
+  const g=Object.entries(m.scorers||{}).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]).map(([n,v])=>n+(v>1?' ('+v+')':'')).join(', ');
+  let A=0,O=0,E=0;D.matches.forEach(x=>{if(x.a>x.o)A++;else if(x.o>x.a)O++;else E++});
+  const txt=`⚽ Patxanga Zorroza · ${f.w} ${f.s}\n💙 Azul ${m.a} - ${m.o} Naranja 🍊\n${g?'Goles: '+g+'\n':''}Balance: 💙 ${A} · 🍊 ${O} · Empates ${E}`;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Resumen copiado'),()=>prompt('Copia el resumen:',txt));
+};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='resultados.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('imp').onclick=()=>$('impFile').click();
+$('impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.matches)||!Array.isArray(d.players))throw 0;if(confirm('Esto reemplaza los datos actuales. ¿Seguir?')){D=d;save();render();toast('Datos importados')}}catch(_){toast('Archivo no válido')}e.target.value=''};r.readAsText(f)};
+
+$('pubBtn').onclick=()=>$('exp').click();
+$('discard').onclick=()=>{if(!confirm('¿Descartar los cambios locales y volver a lo publicado?'))return;try{localStorage.removeItem(KEY)}catch(e){}D=JSON.parse(JSON.stringify(PUB));usingDraft=false;draftBar();render();toast('Vuelta a lo publicado')};
+$('edToggle').onclick=()=>setEditor(!editor);
+init();
+})();
+</script>
+</body>
+</html>
