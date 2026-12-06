@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const me=document.currentScript;
-const BOTTOM=(me&&me.dataset.bottom)||'18';
+const TOP=+((me&&me.dataset.top)||62);
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -10,17 +10,17 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- estilos ---------- */
 const css=`
-#bk-btn{position:fixed;right:16px;bottom:calc(${BOTTOM}px + env(safe-area-inset-bottom));z-index:60;width:74px;height:74px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bk-btn{position:fixed;right:14px;top:calc(${TOP}px + env(safe-area-inset-top));z-index:60;width:66px;height:66px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bk-btn svg{width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));animation:bk-bounce 2.6s ease-in-out infinite}
 #bk-btn .tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#ffd84d;color:#111;font:900 11px/1 system-ui,sans-serif;letter-spacing:.06em;padding:4px 8px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.3)}
-#bk-btn .hi{position:absolute;right:82px;bottom:20px;background:#fff;color:#111;font:800 14px/1.3 system-ui,sans-serif;padding:8px 12px;border-radius:14px 14px 4px 14px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;transform:translateX(8px);transition:all .3s;pointer-events:none}
+#bk-btn .hi{position:absolute;right:76px;top:14px;background:#fff;color:#111;font:800 14px/1.3 system-ui,sans-serif;padding:8px 12px;border-radius:14px 4px 14px 14px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;transform:translateX(8px);transition:all .3s;pointer-events:none}
 #bk-btn.say .hi{opacity:1;transform:none}
-@keyframes bk-bounce{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-10px) rotate(-8deg)}55%{transform:translateY(-10px) rotate(8deg)}}
+@keyframes bk-bounce{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(6px) rotate(-8deg)}55%{transform:translateY(6px) rotate(8deg)}}
 @keyframes bk-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 #bk-btn .eyes,#bk-panel .eyes{transform-origin:50px 44px;animation:bk-blink 4s infinite}
-#bk-panel{position:fixed;right:14px;bottom:calc(${+BOTTOM+86}px + env(safe-area-inset-bottom));z-index:61;width:min(380px,calc(100vw - 28px));max-height:min(560px,calc(100vh - ${+BOTTOM+120}px));display:none;flex-direction:column;background:#0b2016;color:#e9f3ec;border:2px solid #ffd84d;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#bk-panel{position:fixed;right:14px;top:calc(${TOP+80}px + env(safe-area-inset-top));z-index:61;width:min(380px,calc(100vw - 28px));max-height:min(560px,calc(100vh - ${TOP+100}px));display:none;flex-direction:column;background:#0b2016;color:#e9f3ec;border:2px solid #ffd84d;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 #bk-panel.on{display:flex;animation:bk-in .25s ease}
-@keyframes bk-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes bk-in{from{opacity:0;transform:translateY(-14px) scale(.97)}}
 .bk-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(90deg,#ff7b1c,#ffb02e 45%,#2f74ff);color:#111}
 .bk-head svg{width:42px;height:42px;flex:none}
 .bk-head b{display:block;font-size:18px;font-weight:900;font-style:italic;letter-spacing:.02em}
@@ -108,7 +108,7 @@ const A={
  tu:()=>pick(['Soy Bakalao, balón de futbito, talla 4, bote bajo y carácter alto. Llevo más patadas que nadie en esta web.','¿Que quién soy? El único que toca todos los balones de la patxanga… porque soy el balón.']),
  mejor:()=>'¿El mejor? Yo, que estoy en todas las jugadas. Pero si miras los goles, pregúntame por el <b>pichichi</b>.',
  gracias:()=>pick(['¡A mandar! Aquí estoy rodando.','De nada, que para eso me hinchan.']),
- nose:()=>pick(['Eso no lo sé: yo solo entiendo de patxangas, goles y gildas. Prueba con uno de estos botones 👇','Me has hecho un caño con esa pregunta. Prueba con algo de los botones de abajo 👇'])
+ nose:()=>pick(['Eso no lo sé: yo solo entiendo de patxangas, goles y gildas. Prueba con uno de los botones de abajo 👇','Me has hecho un caño con esa pregunta. Prueba con algo de los botones de abajo 👇'])
 };
 function player(q){const names=R&&Array.isArray(R.players)?R.players:[];const qn=norm(q);
  const found=names.filter(n=>{const k=norm(n).replace(/\s*\(.*\)/,'');return new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(qn)});

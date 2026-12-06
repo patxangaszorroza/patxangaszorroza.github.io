@@ -21,6 +21,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #pad{height:168px;flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center;padding:0 12px;background:linear-gradient(#24150d,#1a0f0a);border-top:2px solid #3b2415}
 .it{height:70px;border-radius:16px;border:0;color:#fff;font-weight:900;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.5);touch-action:none}
 .it span{font-size:24px;line-height:1}
+.gilda{width:1.15em;height:1.15em;vertical-align:-.22em;display:inline-block}
+.it span .gilda{width:44px;height:44px;vertical-align:middle;margin:-6px 0 -4px}
 #iC{background:#c98a12}#iK{background:#e8641b}#iG{background:#4f7a28}#iN{background:#7a1f1f}#iZ{background:#2a2a2a;border:2px solid #555}#iA{background:#2b8fd6}
 .it.on{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5);filter:brightness(1.2)}
 .ov{position:absolute;inset:0;z-index:20;display:none;background:radial-gradient(circle at 50% 0,#4a2a17,#1a0f0a 72%);overflow-y:auto;touch-action:pan-y}
@@ -55,7 +57,7 @@ h1 span{display:block;font-size:18px;font-style:normal;-webkit-text-fill-color:#
   <div id="pad">
     <button class="it" id="iC" data-t="c"><span>🍺</span>CAÑA</button>
     <button class="it" id="iK" data-t="k"><span>🍊</span>KAS</button>
-    <button class="it" id="iG" data-t="g"><span>🫒</span>GILDA</button>
+    <button class="it" id="iG" data-t="g"><span><svg class="gilda" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)"><line x1="0" y1="32" x2="64" y2="32" stroke="#d8b37a" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="12" cy="30.5" rx="10" ry="5" fill="#b9cf4c" stroke="#6f8520" stroke-width="1.4"/><ellipse cx="24" cy="34" rx="8" ry="4.6" fill="#cddf62" stroke="#6f8520" stroke-width="1.4"/><path d="M31 26 q4 13 8.5 0 q4.5 -12 9 0" fill="none" stroke="#6e5039" stroke-width="7.5" stroke-linecap="round"/><path d="M31 26 q4 13 8.5 0 q4.5 -12 9 0" fill="none" stroke="#c2a891" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="32" r="9.5" fill="#5f7d2a" stroke="#3a5313" stroke-width="1.6"/><circle cx="51" cy="28.5" r="2.6" fill="#fff" opacity=".55"/></g></svg></span>GILDA</button>
     <button class="it" id="iN" data-t="n"><span>🥤</span>COCA-COLA</button>
     <button class="it" id="iZ" data-t="z"><span>0️⃣</span>COCA ZERO</button>
     <button class="it" id="iA" data-t="a"><span>💧</span>AQUARIUS</button>
@@ -68,7 +70,7 @@ h1 span{display:block;font-size:18px;font-style:normal;-webkit-text-fill-color:#
     <p class="tag">Se acabó la patxanga. Ahora empieza lo importante: la tercera parte en el bar de al lado del polideportivo. Tú estás detrás de la barra y la élite del futbito llega con sed.</p>
     <div class="how">
       👆 <b>Toca una barra</b> para ponerte en ella.<br>
-      🍺🫒🥤 <b>Pulsa lo que piden</b> y se lo deslizas por la barra.<br>
+      🍺<svg class="gilda" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)"><line x1="0" y1="32" x2="64" y2="32" stroke="#d8b37a" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="12" cy="30.5" rx="10" ry="5" fill="#b9cf4c" stroke="#6f8520" stroke-width="1.4"/><ellipse cx="24" cy="34" rx="8" ry="4.6" fill="#cddf62" stroke="#6f8520" stroke-width="1.4"/><path d="M31 26 q4 13 8.5 0 q4.5 -12 9 0" fill="none" stroke="#6e5039" stroke-width="7.5" stroke-linecap="round"/><path d="M31 26 q4 13 8.5 0 q4.5 -12 9 0" fill="none" stroke="#c2a891" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="32" r="9.5" fill="#5f7d2a" stroke="#3a5313" stroke-width="1.6"/><circle cx="51" cy="28.5" r="2.6" fill="#fff" opacity=".55"/></g></svg>🥤 <b>Pulsa lo que piden</b> y se lo deslizas por la barra.<br>
       🗨️ Cada uno pide lo suyo: caña, Kas, Coca-Cola, Coca-Cola Zero, Aquarius o gilda… o varias cosas.<br>
       💥 Si alguien llega al final sin que le atiendas, o un vaso se cae por la puerta, pierdes una 🍺.<br>
       🕛 Aguanta hasta el cierre. Teclado: ↑↓ barra, 1 a 6 servir.
@@ -84,6 +86,7 @@ h1 span{display:block;font-size:18px;font-style:normal;-webkit-text-fill-color:#
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
+const GILDA=document.querySelector('#iG .gilda').outerHTML;
 const cv=$('cv'),ctx=cv.getContext('2d');
 const NAMES=['Iker','Sedano','Iván','Guti','Borja','Raúl','Harold','Jorge','Javi','Piti','Jandro','Jony','Álvaro','Aitor','Kike','Jeison','Luisma','Larra','Madoni','Juan','Steven','Javi (Bilbao)'];
 const ITEM={c:'caña',k:'Kas',g:'gilda',n:'Coca-Cola',z:'Coca-Cola Zero',a:'Aquarius'};const KEYS=Object.keys(ITEM);const zero=()=>{const o={};KEYS.forEach(k=>o[k]=0);return o};
@@ -173,9 +176,9 @@ function endGame(closed){
   $('endBox').innerHTML=`<div class="kick">${closed?'00:00 · Persiana abajo':clockTxt()+' · Te han quitado la barra'}</div>
   <h1 style="font-size:36px">${closed?'¡CIERRE!':'¡FUERA DE LA BARRA!'}</h1>
   <div class="big">${s}</div><div class="res">${closed?'Lo has bordado: la élite se va contenta a casa.':'Demasiada sed para un solo camarero.'}</div>
-  <div class="st"><div><b>${G.stats.c}</b>🍺 cañas</div><div><b>${G.stats.g}</b>🫒 gildas</div><div><b>${G.stats.k}</b>🍊 Kas</div><div><b>${G.stats.n}</b>🥤 Coca-Cola</div><div><b>${G.stats.z}</b>0️⃣ Zero</div><div><b>${G.stats.a}</b>💧 Aquarius</div></div>
+  <div class="st"><div><b>${G.stats.c}</b>🍺 cañas</div><div><b>${G.stats.g}</b>${GILDA} gildas</div><div><b>${G.stats.k}</b>🍊 Kas</div><div><b>${G.stats.n}</b>🥤 Coca-Cola</div><div><b>${G.stats.z}</b>0️⃣ Zero</div><div><b>${G.stats.a}</b>💧 Aquarius</div></div>
   ${mvp?`<div class="mvp">🏆 El que más ha consumido: ${mvp} (${mv})</div>`:''}
-  ${gl?`<div class="mvp">🫒 Rey de la gilda: ${gl} (${gv})</div>`:''}
+  ${gl?`<div class="mvp">${GILDA} Rey de la gilda: ${gl} (${gv})</div>`:''}
   <div class="best">${s>=best&&s>0?'¡Nuevo récord!':'Récord: '+best}</div>
   <button class="go" id="again">🍻 Otra ronda</button>`;
   $('again').onclick=()=>{audio();running=true;newGame()};
