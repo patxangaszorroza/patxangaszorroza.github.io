@@ -6,6 +6,7 @@ Miércoles 21:00 · Polideportivo de Zorroza. La magia está servida.
 - `index.html` – portada
 - `resultados.html` – jornadas y goleadores
 - `resultados.json` – los datos de resultados que ve todo el mundo
+- `noticias.json` – noticias y avisos de la portada (crónicas y próximas citas)
 - `futbito.html` – Futbito de bolsillo
 - `gildas.html` – Gildas de bolsillo (la tercera parte)
 - `acta.html` – Hoja de partido para apuntar resultado y goleadores al momento

@@ -26,7 +26,7 @@ nav ul{display:flex;gap:4px;list-style:none}
 nav ul a{text-decoration:none;font-size:13px;font-weight:700;padding:7px 10px;border-radius:20px;color:var(--mut)}
 nav ul a:hover{background:rgba(255,255,255,.08);color:#fff}
 .logo,nav ul a{white-space:nowrap}
-@media(max-width:560px){nav ul li:nth-child(1),nav ul li:nth-child(4){display:none}.logo{font-size:15px}}
+@media(max-width:560px){nav ul li:nth-child(2),nav ul li:nth-child(4),nav ul li:nth-child(5){display:none}.logo{font-size:15px}}
 
 /* HERO */
 .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;
@@ -86,10 +86,24 @@ h2{font-size:clamp(32px,6vw,52px);font-weight:900;font-style:italic;text-transfo
 .ficha div{display:flex;gap:12px;align-items:center;font-weight:700}
 .ficha i{font-style:normal;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
 
+/* NOTICIAS */
+.callout{display:inline-flex;align-items:center;gap:12px;margin-top:16px;background:rgba(255,216,77,.14);border:2px solid var(--gold);border-radius:16px;padding:10px 16px;font-weight:800;font-size:clamp(15px,2.2vw,19px);max-width:100%}
+.callout b{color:var(--gold)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.nw{background:linear-gradient(160deg,#10301f,#0a2014);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:18px;position:relative}
+.nw.aviso{border:2px solid var(--gold)}
+.nw .tg{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.08);color:var(--mut)}
+.nw.aviso .tg{background:var(--gold);color:#111}
+.nw .em{position:absolute;top:14px;right:16px;font-size:34px}
+.nw h3{font-size:22px;font-weight:900;font-style:italic;margin:10px 0 6px;line-height:1.15;padding-right:40px}
+.nw p{color:#cfe2d6;line-height:1.55;font-size:15.5px}
+.nw time{display:block;font-size:12px;color:var(--mut);margin-top:10px;font-weight:700}
 /* MARCADOR */
 .alt{background:linear-gradient(180deg,#081a10,#0b2417)}
 .grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.grid2>*{min-width:0}
+@media(max-width:480px){.num{min-width:0;font-size:48px}.sb{gap:6px}}
 .card{background:#0e2a1b;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:18px}
 .sboard{background:#000;border-radius:16px;padding:18px 14px;text-align:center;border:2px solid #1c1c1c}
 .sboard .d{font-size:12px;color:#888;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
@@ -143,7 +157,7 @@ footer b{color:#fff}
 
 <nav><div class="wrap">
   <a class="logo" href="#top">⚽ <span>PATXANGAS <b>ZORROZA</b></span></a>
-  <ul><li><a href="#previa">La previa</a></li><li><a href="#marcador">Marcador</a></li><li><a href="#juegos">Juegos</a></li><li><a href="#plantilla">Plantilla</a></li></ul>
+  <ul><li><a href="#vestuario">Noticias</a></li><li><a href="#previa">La previa</a></li><li><a href="#marcador">Marcador</a></li><li><a href="#juegos">Juegos</a></li><li><a href="#plantilla">Plantilla</a></li></ul>
 </div></nav>
 
 <header class="hero" id="top">
@@ -169,6 +183,7 @@ footer b{color:#fff}
         <div class="dg"><b id="cs">00</b><i>seg</i></div>
       </div>
     </div>
+    <div><div class="callout" id="callout" style="display:none"></div></div>
     <div class="cta">
       <a class="btn p" href="resultados.html">📊 Resultados</a>
       <a class="btn s" href="#juegos">🎮 Juegos</a>
@@ -179,7 +194,12 @@ footer b{color:#fff}
 
 <div class="ticker"><div id="tick"></div></div>
 
-<section id="previa"><div class="wrap">
+<section id="vestuario"><div class="wrap">
+  <div class="sh rv"><div><small>El vestuario</small><h2>Noticias y avisos</h2></div></div>
+  <div class="news" id="news"></div>
+</div></section>
+
+<section id="previa" class="alt"><div class="wrap">
   <div class="sh rv"><div><small>La previa</small><h2>Esto no es<br>una patxanga cualquiera</h2></div></div>
   <div class="previa">
     <div class="rv">
@@ -200,7 +220,7 @@ footer b{color:#fff}
   </div>
 </div></section>
 
-<section id="marcador" class="alt"><div class="wrap">
+<section id="marcador"><div class="wrap">
   <div class="sh rv"><div><small>El marcador</small><h2>Última jornada</h2></div><a class="more" href="resultados.html">Todas las jornadas →</a></div>
   <div class="grid2">
     <div class="card rv">
@@ -211,7 +231,7 @@ footer b{color:#fff}
   </div>
 </div></section>
 
-<section id="juegos"><div class="wrap">
+<section id="juegos" class="alt"><div class="wrap">
   <div class="sh rv"><div><small>Juegos de bolsillo</small><h2>Juega la patxanga<br>desde el móvil</h2></div></div>
   <div class="games">
     <a class="game f rv" href="futbito.html">
@@ -225,7 +245,7 @@ footer b{color:#fff}
   </div>
 </div></section>
 
-<section id="plantilla" class="alt"><div class="wrap">
+<section id="plantilla"><div class="wrap">
   <div class="sh rv"><div><small>La plantilla</small><h2>Las figuras</h2></div></div>
   <div class="squad rv" id="squad"></div>
 </div></section>
@@ -239,7 +259,7 @@ footer b{color:#fff}
 'use strict';
 const $=id=>document.getElementById(id);
 const FALLBACK={updated:0,players:['Iker','Sedano','Iván','Guti','Borja','Raúl','Harold','Jorge','Javi','Piti','Jandro','Jony','Álvaro','Aitor','Kike','Jeison','Luisma','Larra','Madoni','Juan','Steven','Javi (Bilbao)'],
- matches:[{id:1,date:'2026-11-25',a:8,o:6,scorers:{'Jorge':3,'Jandro':4,'Juan':2,'Sedano':2,'Javi (Bilbao)':2,'Iván':1}}]};
+ matches:[{id:1,date:'2026-11-25',a:8,o:6,scorers:{'Jorge':3,'Jandro':4,'Juan':2,'Sedano':2,'Javi (Bilbao)':1,'Iván':2}}]};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 
@@ -275,6 +295,16 @@ function render(D){
   $('squad').innerHTML=D.players.map((n,i)=>`<div class="pl"><i style="background:${i%2?'#2f74ff':'#ff7b1c'}">${esc(n.trim()[0]||'?')}</i>${esc(n)}</div>`).join('');
   const names=D.players.map(esc).join(' ⚽ ');$('tick').innerHTML=(names+' ⚽ ').repeat(2);
 }
+const NEWS_FB=[{"date": "2026-12-09", "tipo": "aviso", "emoji": "🍽️", "titulo": "Miércoles 9: patxanga y cena anual", "texto": "Vuelve el futbito: a las 21:00 en el polideportivo de Zorroza. Y al acabar, la cena anual. Doble cita que nadie se puede perder."}, {"date": "2026-12-02", "tipo": "cronica", "emoji": "🎾", "titulo": "Miércoles 2: patxanga suspendida", "texto": "Nos quitaron la reserva de la hora del polideportivo… y luego resultó que no había nadie jugando. Pero la élite no se rinde: pádel de Sedano y Jorge contra Larra e Iván, y después gildas en el bar de al lado. La tercera parte nunca se suspende."}];
+function renderNews(N){
+  N=N.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const today=new Date();today.setHours(0,0,0,0);
+  const fmtD=d=>{const [y,m,dd]=d.split('-').map(Number),dt=new Date(y,m-1,dd);return {dt,txt:DIAS[dt.getDay()]+' '+dd+'/'+m+'/'+y}};
+  $('news').innerHTML=N.map(n=>{const f=fmtD(n.date);return `<article class="nw ${n.tipo==='aviso'?'aviso':''} rv in"><span class="tg">${n.tipo==='aviso'?'📣 Aviso':'📰 Crónica'}</span><span class="em">${esc(n.emoji||'')}</span><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><time>${esc(f.txt)}</time></article>`}).join('');
+  const next=N.filter(n=>n.tipo==='aviso'&&fmtD(n.date).dt>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  if(next){const c=$('callout');c.innerHTML=`<span>📣</span><span><b>${esc(fmtD(next.date).txt)}:</b> ${esc(next.titulo.replace(/^[^:]*:\s*/,''))}</span>`;c.style.display='inline-flex'}
+}
+fetch('noticias.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>renderNews(Array.isArray(d)?d:NEWS_FB)).catch(()=>renderNews(NEWS_FB));
 fetch('resultados.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>render(d&&Array.isArray(d.matches)?d:FALLBACK)).catch(()=>render(FALLBACK));
 
 /* Animación al hacer scroll */

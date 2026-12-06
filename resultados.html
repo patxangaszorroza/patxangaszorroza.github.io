@@ -146,7 +146,7 @@ footer{text-align:center;font-size:12px;color:#5f6e86;margin-top:26px;line-heigh
 const $=id=>document.getElementById(id);
 const KEY='patxangas_zorroza_draft',EDK='patxangas_editor';
 const PLAYERS=['Iker','Sedano','Iván','Guti','Borja','Raúl','Harold','Jorge','Javi','Piti','Jandro','Jony','Álvaro','Aitor','Kike','Jeison','Luisma','Larra','Madoni','Juan','Steven','Javi (Bilbao)'];
-const S25={'Jorge':3,'Jandro':4,'Juan':2,'Sedano':2,'Javi (Bilbao)':2,'Iván':1};
+const S25={'Jorge':3,'Jandro':4,'Juan':2,'Sedano':2,'Javi (Bilbao)':1,'Iván':2};
 const seed=()=>({updated:0,players:PLAYERS.slice(),matches:[{id:1,date:'2026-11-25',a:8,o:6,scorers:Object.assign({},S25)}]});
 const valid=d=>d&&Array.isArray(d.matches)&&Array.isArray(d.players);
 let D=seed(),PUB=null,usingDraft=false;

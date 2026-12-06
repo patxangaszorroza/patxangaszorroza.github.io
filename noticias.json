@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2026-12-09",
+    "tipo": "aviso",
+    "emoji": "🍽️",
+    "titulo": "Miércoles 9: patxanga y cena anual",
+    "texto": "Vuelve el futbito: a las 21:00 en el polideportivo de Zorroza. Y al acabar, la cena anual. Doble cita que nadie se puede perder."
+  },
+  {
+    "date": "2026-12-02",
+    "tipo": "cronica",
+    "emoji": "🎾",
+    "titulo": "Miércoles 2: patxanga suspendida",
+    "texto": "Nos quitaron la reserva de la hora del polideportivo… y luego resultó que no había nadie jugando. Pero la élite no se rinde: pádel de Sedano y Jorge contra Larra e Iván, y después gildas en el bar de al lado. La tercera parte nunca se suspende."
+  }
+]
