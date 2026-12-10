@@ -127,8 +127,10 @@ h2{font-size:clamp(32px,6vw,52px);font-weight:900;font-style:italic;text-transfo
 .row .g small{font-size:11px;color:var(--mut);margin-left:3px}
 
 /* JUEGOS */
-.games{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:700px){.games{grid-template-columns:1fr}}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.games{grid-template-columns:1fr}}
+.game.t .art{background:linear-gradient(90deg,#6b4320 0 10px,transparent 10px calc(100% - 10px),#6b4320 calc(100% - 10px)),repeating-linear-gradient(0deg,transparent 0 34px,#c9ced4 34px 38px,transparent 38px 60px),#2f8a4e}
+.game.t .info{background:#2a1b0e}
 .game{position:relative;border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-height:300px;border:1px solid rgba(255,255,255,.1);transition:transform .2s}
 .game:hover{transform:translateY(-4px)}
 .game .art{flex:1;display:flex;align-items:center;justify-content:center;font-size:84px;position:relative}
@@ -241,6 +243,10 @@ footer b{color:#fff}
     <a class="game g rv" href="gildas.html">
       <div class="art"><span style="display:flex;align-items:center;gap:4px"><svg class="gilda" style="width:96px;height:96px" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)"><line x1="0" y1="32" x2="64" y2="32" stroke="#d8b37a" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="12" cy="30.5" rx="10" ry="5" fill="#b9cf4c" stroke="#6f8520" stroke-width="1.4"/><ellipse cx="24" cy="34" rx="8" ry="4.6" fill="#cddf62" stroke="#6f8520" stroke-width="1.4"/><path d="M31 26 q4 13 8.5 0 q4.5 -12 9 0" fill="none" stroke="#6e5039" stroke-width="7.5" stroke-linecap="round"/><path d="M31 26 q4 13 8.5 0 q4.5 -12 9 0" fill="none" stroke="#c2a891" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="32" r="9.5" fill="#5f7d2a" stroke="#3a5313" stroke-width="1.6"/><circle cx="51" cy="28.5" r="2.6" fill="#fff" opacity=".55"/></g></svg>🍺</span></div>
       <div class="info"><h3>Gildas de bolsillo</h3><p>La tercera parte. Ponte detrás de la barra del bar de al lado y sirve cañas, refrescos y gildas antes de que se te enfaden.</p><span class="play">▶ Jugar</span></div>
+    </a>
+    <a class="game t rv" href="futbolin.html">
+      <div class="art"><span>🎯</span></div>
+      <div class="info"><h3>Futbolín de bolsillo</h3><p>La postcena: dos contra dos en el futbolín del bar con la gente de siempre. ¿Te atreves con Iván y Sedano, los intratables?</p><span class="play">▶ Jugar</span></div>
     </a>
   </div>
 </div></section>

@@ -9,6 +9,7 @@ Miércoles 21:00 · Polideportivo de Zorroza. La magia está servida.
 - `noticias.json` – noticias y avisos de la portada (crónicas y próximas citas)
 - `futbito.html` – Futbito de bolsillo
 - `gildas.html` – Gildas de bolsillo (la tercera parte)
+- `futbolin.html` – Futbolín de bolsillo (la postcena, 2 contra 2)
 - `bakalao.js` – Bakalao, el balón asistente (sale en la portada y en resultados)
 - `acta.html` – Hoja de partido para apuntar resultado y goleadores al momento
 
