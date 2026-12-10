@@ -1,10 +1,17 @@
 [
   {
     "date": "2026-12-09",
-    "tipo": "aviso",
+    "tipo": "cronica",
     "emoji": "🍽️",
-    "titulo": "Miércoles 9: patxanga y cena anual",
-    "texto": "Vuelve el futbito: a las 21:00 en el polideportivo de Zorroza. Y al acabar, la cena anual. Doble cita que nadie se puede perder."
+    "titulo": "Cena anual: victoria de todos… menos de Sedano",
+    "texto": "La cena terminó con victoria colectiva, salvo para Sedano, que a la hora de hacer la cuenta se lio… o quiso liar a alguien, que eso no está claro. En la postcena, la dupla Iván–Sedano fue intratable en el futbolín. Todo lo contrario que Jeison, que fingió lesión para no jugar más y se dedicó a gestionar un «casi fichaje» para el club."
+  },
+  {
+    "date": "2026-12-09",
+    "tipo": "cronica",
+    "emoji": "🍊",
+    "titulo": "Miércoles 9: los naranjas ganan 8-6",
+    "texto": "Victoria naranja con goles de Jandro (3), Juan (2), Piti (2) y Steven. Por los azules no bastaron el póker de Jeison (4) ni los goles de Jorge e Iván."
   },
   {
     "date": "2026-12-02",

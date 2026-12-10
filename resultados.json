@@ -1,5 +1,5 @@
 {
-  "updated": 1796578810842,
+  "updated": 1796861289043,
   "players": [
     "Iker",
     "Sedano",
@@ -37,6 +37,21 @@
         "Sedano": 2,
         "Javi (Bilbao)": 1,
         "Iván": 2
+      }
+    },
+    {
+      "id": 2,
+      "date": "2026-12-09",
+      "a": 6,
+      "o": 8,
+      "scorers": {
+        "Jeison": 4,
+        "Jorge": 1,
+        "Iván": 1,
+        "Jandro": 3,
+        "Juan": 2,
+        "Piti": 2,
+        "Steven": 1
       }
     }
   ]

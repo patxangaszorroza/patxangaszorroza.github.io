@@ -258,7 +258,7 @@ footer b{color:#fff}
 'use strict';
 const $=id=>document.getElementById(id);
 const FALLBACK={updated:0,players:['Iker','Sedano','Iván','Guti','Borja','Raúl','Harold','Jorge','Javi','Piti','Jandro','Jony','Álvaro','Aitor','Kike','Jeison','Luisma','Larra','Madoni','Juan','Steven','Javi (Bilbao)'],
- matches:[{id:1,date:'2026-11-25',a:8,o:6,scorers:{'Jorge':3,'Jandro':4,'Juan':2,'Sedano':2,'Javi (Bilbao)':1,'Iván':2}}]};
+ matches:[{id:1,date:'2026-11-25',a:8,o:6,scorers:{'Jorge':3,'Jandro':4,'Juan':2,'Sedano':2,'Javi (Bilbao)':1,'Iván':2}},{id:2,date:'2026-12-09',a:6,o:8,scorers:{'Jeison':4,'Jorge':1,'Iván':1,'Jandro':3,'Juan':2,'Piti':2,'Steven':1}}]};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 
@@ -294,7 +294,7 @@ function render(D){
   $('squad').innerHTML=D.players.map((n,i)=>`<div class="pl"><i style="background:${i%2?'#2f74ff':'#ff7b1c'}">${esc(n.trim()[0]||'?')}</i>${esc(n)}</div>`).join('');
   const names=D.players.map(esc).join(' ⚽ ');$('tick').innerHTML=(names+' ⚽ ').repeat(2);
 }
-const NEWS_FB=[{"date": "2026-12-09", "tipo": "aviso", "emoji": "🍽️", "titulo": "Miércoles 9: patxanga y cena anual", "texto": "Vuelve el futbito: a las 21:00 en el polideportivo de Zorroza. Y al acabar, la cena anual. Doble cita que nadie se puede perder."}, {"date": "2026-12-02", "tipo": "cronica", "emoji": "🎾", "titulo": "Miércoles 2: patxanga suspendida", "texto": "Nos quitaron la reserva de la hora del polideportivo… y luego resultó que no había nadie jugando. Pero la élite no se rinde: pádel de Sedano y Jorge contra Larra e Iván, y después gildas en el bar de al lado. La tercera parte nunca se suspende."}];
+const NEWS_FB=[{"date": "2026-12-09", "tipo": "cronica", "emoji": "🍽️", "titulo": "Cena anual: victoria de todos… menos de Sedano", "texto": "La cena terminó con victoria colectiva, salvo para Sedano, que a la hora de hacer la cuenta se lio… o quiso liar a alguien, que eso no está claro. En la postcena, la dupla Iván–Sedano fue intratable en el futbolín. Todo lo contrario que Jeison, que fingió lesión para no jugar más y se dedicó a gestionar un «casi fichaje» para el club."}, {"date": "2026-12-09", "tipo": "cronica", "emoji": "🍊", "titulo": "Miércoles 9: los naranjas ganan 8-6", "texto": "Victoria naranja con goles de Jandro (3), Juan (2), Piti (2) y Steven. Por los azules no bastaron el póker de Jeison (4) ni los goles de Jorge e Iván."}, {"date": "2026-12-02", "tipo": "cronica", "emoji": "🎾", "titulo": "Miércoles 2: patxanga suspendida", "texto": "Nos quitaron la reserva de la hora del polideportivo… y luego resultó que no había nadie jugando. Pero la élite no se rinde: pádel de Sedano y Jorge contra Larra e Iván, y después gildas en el bar de al lado. La tercera parte nunca se suspende."}];
 function renderNews(N){
   N=N.slice().sort((a,b)=>b.date.localeCompare(a.date));
   const today=new Date();today.setHours(0,0,0,0);
