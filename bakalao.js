@@ -102,7 +102,7 @@ const A={
  noticias:()=>{const n=N.slice().sort((a,b)=>b.date.localeCompare(a.date));if(!n.length)return 'Sin novedades por ahora.';return n.slice(0,2).map(x=>`${esc(x.emoji||'📰')} <b>${esc(x.titulo)}</b>: ${esc(x.texto)}`).join('<br><br>')},
  cena:()=>{const c=N.find(n=>/cena/i.test(n.titulo+n.texto)&&parseD(n.date)>=new Date(new Date().setHours(0,0,0,0)));return c?`🍽️ ${esc(c.titulo)}. ${esc(c.texto)} Yo me quedo en la bolsa, que a mí no me invitan.`:'No tengo ninguna cena apuntada… ¡pero la tercera parte en el bar no falla nunca!'},
  gildas:()=>pick(['La tercera parte es sagrada: gildas en el bar de al lado. Yo no como, pero me dejan en la silla de al lado y me entero de todo. 🫒','Aceituna, anchoa y guindilla. La jugada perfecta después del partido. 🫒 ¿Juegas a <a href="gildas.html">Gildas de bolsillo</a>?']),
- juegos:()=>'Tenemos tres: <a href="futbito.html">⚽ Futbito de bolsillo</a> para jugar la patxanga, <a href="gildas.html">🫒 Gildas de bolsillo</a> para servir la tercera parte y <a href="futbolin.html">🎯 Futbolín de bolsillo</a> para la postcena. Aviso: Iván y Sedano son intratables.',
+ juegos:()=>'Tenemos tres: <a href="futbito.html">⚽ Futbito de bolsillo</a> para jugar la patxanga, <a href="gildas.html">🫒 Gildas de bolsillo</a> para servir la tercera parte y <a href="futbolin.html">Futbolín de bolsillo</a> para la postcena. Aviso: Iván y Sedano son intratables.',
  acta:()=>'Para apuntar el resultado al momento usa la <a href="acta.html">📝 Hoja de partido</a>: petos, goles, y lo mandas por WhatsApp.',
  donde:()=>'En el polideportivo de Zorroza, Bilbao. Todos los miércoles de 21:00 a 22:00. Y después, al bar de al lado.',
  tu:()=>pick(['Soy Bakalao, balón de futbito, talla 4, bote bajo y carácter alto. Llevo más patadas que nadie en esta web.','¿Que quién soy? El único que toca todos los balones de la patxanga… porque soy el balón.']),
@@ -126,7 +126,7 @@ function answer(q){const n=norm(q);
  if(/cena/.test(n))return A.cena();
  if(/noticia|novedad|aviso|suspend|cronica/.test(n))return A.noticias();
  if(/gilda|bar|caña|cana|cerveza|tercera parte|txikito|pintxo/.test(n))return A.gildas();
- if(/futbolin/.test(n))return 'El futbolín de la postcena: dos contra dos, a 5 goles. Si te ves fuerte, reta a Iván y Sedano, los intratables. <a href="futbolin.html">🎯 Jugar al futbolín</a>';
+ if(/futbolin/.test(n))return 'El futbolín de la postcena: dos contra dos, a 5 goles. Si te ves fuerte, reta a Iván y Sedano, los intratables. <a href="futbolin.html">Jugar al futbolín</a>';
  if(/juego|jugar|movil|futbito de bolsillo/.test(n))return A.juegos();
  if(/acta|hoja|apuntar|whatsapp/.test(n))return A.acta();
  if(/donde|polideportivo|poli|zorroza|lugar/.test(n))return A.donde();

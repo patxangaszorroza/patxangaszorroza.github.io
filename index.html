@@ -129,7 +129,7 @@ h2{font-size:clamp(32px,6vw,52px);font-weight:900;font-style:italic;text-transfo
 /* JUEGOS */
 .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.games{grid-template-columns:1fr}}
-.game.t .art{background:linear-gradient(90deg,#6b4320 0 10px,transparent 10px calc(100% - 10px),#6b4320 calc(100% - 10px)),repeating-linear-gradient(0deg,transparent 0 34px,#c9ced4 34px 38px,transparent 38px 60px),#2f8a4e}
+.game.t .art{background:linear-gradient(90deg,#6b4320 0 10px,transparent 10px calc(100% - 10px),#6b4320 calc(100% - 10px)),linear-gradient(0deg,transparent calc(50% - 30px),rgba(255,255,255,.55) calc(50% - 30px) calc(50% - 28px),transparent calc(50% - 28px)),repeating-linear-gradient(90deg,#2f8a4e 0 34px,#338f52 34px 68px)}
 .game.t .info{background:#2a1b0e}
 .game{position:relative;border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-height:300px;border:1px solid rgba(255,255,255,.1);transition:transform .2s}
 .game:hover{transform:translateY(-4px)}
@@ -246,7 +246,7 @@ footer b{color:#fff}
       <div class="info"><h3>Gildas de bolsillo</h3><p>La tercera parte. Ponte detrás de la barra del bar de al lado y sirve cañas, refrescos y gildas antes de que se te enfaden.</p><span class="play">▶ Jugar</span></div>
     </a>
     <a class="game t rv" href="futbolin.html">
-      <div class="art"><span>🎯</span></div>
+      <div class="art"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="mun" style="width:120px;height:120px;display:block" aria-hidden="true"><defs><linearGradient id="rodg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#7d858e"/></linearGradient></defs><rect x="0" y="30" width="100" height="7" rx="3" fill="url(#rodg)"/><circle cx="50" cy="15" r="10" fill="#e9c29b"/><path d="M40 13 q10 -12 20 0 q-2 -5 -10 -6 q-8 1 -10 6z" fill="#3b2a1c"/><rect x="36" y="25" width="28" height="29" rx="8" fill="#ff7b1c" stroke="#b34d00" stroke-width="2"/><rect x="36" y="30" width="28" height="7" fill="url(#rodg)"/><circle cx="50" cy="33.5" r="2.6" fill="#6b737c"/><rect x="38" y="52" width="24" height="13" rx="3" fill="#1d2a4d"/><rect x="40" y="64" width="8" height="18" rx="3" fill="#fff"/><rect x="52" y="64" width="8" height="18" rx="3" fill="#fff"/><rect x="36" y="80" width="28" height="11" rx="5" fill="#222"/></svg></span></div>
       <div class="info"><h3>Futbolín de bolsillo</h3><p>La postcena: dos contra dos en el futbolín del bar con la gente de siempre. ¿Te atreves con Iván y Sedano, los intratables?</p><span class="play">▶ Jugar</span></div>
     </a>
   </div>
